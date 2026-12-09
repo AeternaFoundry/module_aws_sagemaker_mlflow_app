@@ -12,6 +12,10 @@ Optional:
     - region
     - tags
     - weekly_maintenance_window_start
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -24,6 +28,11 @@ EOT
     region                          = optional(string)
     tags                            = optional(map(string))
     weekly_maintenance_window_start = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

@@ -10,5 +10,14 @@ resource "aws_sagemaker_mlflow_app" "sagemaker_mlflow_apps" {
   region                          = each.value.region
   tags                            = each.value.tags
   weekly_maintenance_window_start = each.value.weekly_maintenance_window_start
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
